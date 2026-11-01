@@ -1,0 +1,4 @@
+# /etc/knockd/ssh_sequences — one sequence per line, each used once
+2222:udp,3333:tcp,4444:udp
+5555:tcp,6666:udp,7777:tcp
+8888:udp,9999:tcp,1111:tcp
