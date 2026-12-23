@@ -1,15 +1,33 @@
 # Secret Knock example — https://secretknock.app/en/knockd-conf-examples/
 # Choose your own ports and keys.
 
+# This file is the whole firewall: it replaces the rules you have, and a port
+# without a line here is closed.
+flush ruleset
+
 table inet filter {
     set knocked4 {
         type ipv4_addr
+        flags timeout
+    }
+    set knocked6 {
+        type ipv6_addr
         flags timeout
     }
     chain input {
         type filter hook input priority 0; policy drop;
         ct state established,related accept
         iif "lo" accept
+        meta l4proto { icmp, ipv6-icmp } accept
+        ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
         tcp dport 22 ip saddr @knocked4 accept
+        tcp dport 22 ip6 saddr @knocked6 accept
+        # Your other services, for example:
+        # tcp dport { 80, 443 } accept
     }
 }
+
+# Check it, load it, and load it after every reboot:
+#   sudo nft -c -f /etc/nftables.conf
+#   sudo nft -f /etc/nftables.conf
+#   sudo systemctl enable nftables
