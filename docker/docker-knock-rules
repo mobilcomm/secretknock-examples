@@ -1,0 +1,27 @@
+#!/bin/sh
+# /usr/local/sbin/docker-knock-rules
+# Closes the published port for everyone who has not knocked. Make it executable:
+#   sudo chmod 755 /usr/local/sbin/docker-knock-rules
+WAN=eth0
+PORT=8123
+
+set -e      # an error stops the script, and with it the start of Docker
+for ipt in iptables ip6tables; do
+    # KNOCKED: knockd puts an address above the DROP for as long as the door is open.
+    $ipt -N KNOCKED 2>/dev/null || $ipt -F KNOCKED
+    $ipt -A KNOCKED -j DROP
+
+    # New connections to the published port, however Docker maps it. Open ones go on.
+    $ipt -N DOCKER-USER 2>/dev/null || true
+    rule="-i $WAN -p tcp -m conntrack --ctstate NEW --ctorigdstport $PORT --ctdir ORIGINAL -j KNOCKED"
+    $ipt -D DOCKER-USER $rule 2>/dev/null || true
+    $ipt -I DOCKER-USER $rule
+
+    # Over IPv6 Docker often answers with a process of its own, which is not in DOCKER-USER.
+    rule="-i $WAN -p tcp --dport $PORT -m conntrack --ctstate NEW -j KNOCKED"
+    $ipt -D INPUT $rule 2>/dev/null || true
+    $ipt -I INPUT $rule
+done
+
+# Devices at home without a knock? Your own network:
+# iptables -I KNOCKED -s 192.168.1.0/24 -j RETURN

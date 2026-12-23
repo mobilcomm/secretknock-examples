@@ -1,0 +1,8 @@
+#!/bin/sh
+# ~/bin/knock-server: readable by you only (chmod 700), the knock is in it
+# Each TCP step is given 0.3 seconds: long enough for one packet, too short for a repeated one.
+SERVER=server.example.com
+curl -4 -s --noproxy '*' -m 0.3 "$SERVER:7311"
+curl -4 -s --noproxy '*' -m 0.3 "$SERVER:8822"
+echo | nc -4 -u -w 1 "$SERVER" 9133
+exit 0

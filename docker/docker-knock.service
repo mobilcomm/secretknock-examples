@@ -1,0 +1,19 @@
+# /etc/systemd/system/docker-knock.service
+[Unit]
+Description=Close published ports until a knock
+Before=docker.service knockd.service
+After=ufw.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/docker-knock-rules
+
+[Install]
+WantedBy=multi-user.target
+RequiredBy=docker.service
+
+# Turn it on, also for every reboot:
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now docker-knock
+#   sudo systemctl enable knockd

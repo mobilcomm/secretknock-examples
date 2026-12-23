@@ -9,6 +9,9 @@ example shown on [secretknock.app](https://secretknock.app/en/), where the guide
 | [`knockd/`](knockd/) | Timed SSH, open/close pair, one-time sequences, nftables set, default-drop SSH | [knockd.conf examples](https://secretknock.app/en/knockd-conf-examples/) |
 | [`fwknop/`](fwknop/) | access.conf, fwknopd.conf, SPA over HTTP, default-drop SSH, client test | [fwknop server setup](https://secretknock.app/en/fwknop-server-setup/) |
 | [`mikrotik/`](mikrotik/) | Address-list port knock and ICMP packet-size knock for Winbox | [MikroTik port knocking](https://secretknock.app/en/mikrotik-port-knocking/) |
+| [`ufw/`](ufw/) | knockd with ufw on Ubuntu and Debian | [Port knocking with ufw](https://secretknock.app/en/port-knocking-ufw/) |
+| [`docker/`](docker/) | Close a port that Docker publishes, open it with a knock | [Docker and web panels](https://secretknock.app/en/port-knocking-docker/) |
+| [`client/`](client/) | Knock from a terminal, and with every ssh | [Knock from the command line](https://secretknock.app/en/port-knock-command-line/) |
 | [`troubleshooting/`](troubleshooting/) | journalctl, tcpdump and fwknopd in the foreground | [Why a knock does not open](https://secretknock.app/en/why-port-knocking-fails/) |
 
 **Close the port for everyone else, or a knock protects nothing.** The knockd and fwknop examples add an exception

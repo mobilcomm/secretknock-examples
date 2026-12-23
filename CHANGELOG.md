@@ -2,6 +2,13 @@
 
 ## 23.12.2026
 
+### Features
+- **ufw** — knockd opens SSH through ufw rules on Ubuntu and Debian (`ufw/`).
+- **Docker** — close a port that Docker publishes and open it with a knock, for example in front of Home Assistant (`docker/`).
+- **Client** — knock from a terminal with `knock` or `curl`, and with every `ssh` (`client/`).
+
+Run with knockd 0.8: ufw 0.36.2 on Ubuntu 24.04 over IPv4 and IPv6; the Docker rules on the rule layout of Docker 26 rebuilt in a container, not with a Docker daemon; the client on Debian 13 and macOS 27.
+
 ### Fixes
 - **The examples close SSH for everyone else over IPv4 and IPv6** — a knock adds an exception for one address; without a firewall that drops port 22 the port was open to everyone. `iptables-drop-ssh.sh` is in both folders and keeps its rules after a reboot; the nftables file has a set for each IP version. The knockd commands ending in `_6` run for knocks over IPv6.
 - **Open and close with knockd** — a second knock left a rule behind, and a rule below the DROP kept the port shut; each knock now puts its rule on top again.

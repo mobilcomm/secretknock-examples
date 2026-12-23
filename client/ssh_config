@@ -1,0 +1,9 @@
+# ~/.ssh/config
+Match originalhost myserver exec "~/bin/knock-server; sleep 1"
+    HostName server.example.com
+    User you
+    AddressFamily inet
+
+# Then:
+#   ssh myserver
+#   scp file.txt myserver:
